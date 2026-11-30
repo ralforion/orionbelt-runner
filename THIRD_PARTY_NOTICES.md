@@ -68,9 +68,9 @@ uv run --no-sync python scripts/third_party_notices.py
 | fonttools | 4.63.0 | MIT | yes |
 | h11 | 0.16.0 | MIT License | yes |
 | httpcore | 1.0.9 | BSD-3-Clause | yes |
-| httpx | 0.28.1 | BSD License | yes |
+| httpx | 0.29.0 | BSD-3-Clause | yes |
 | idna | 3.19 | BSD-3-Clause | yes |
-| markdown | 3.11.3 | BSD-3-Clause | yes |
+| markdown | 3.11.4 | BSD-3-Clause | yes |
 | markdown-it-py | 4.2.0 | MIT License | yes |
 | mdurl | 0.1.2 | MIT License | yes |
 | pillow | 13.0.0 | MIT-CMU | yes |
@@ -87,7 +87,7 @@ uv run --no-sync python scripts/third_party_notices.py
 | structlog | 26.1.0 | MIT OR Apache-2.0 | yes |
 | tinycss2 | 1.5.1 | BSD License | yes |
 | tinyhtml5 | 2.1.0 | MIT License | yes |
-| typer | 0.29.2 | MIT | yes |
+| typer | 0.29.3 | MIT | yes |
 | typing-extensions | 4.16.0 | PSF-2.0 | yes |
 | typing-inspection | 0.4.4 | MIT | yes |
 | weasyprint | 70.0 | BSD License | yes |
@@ -834,7 +834,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### httpx 0.28.1
+### httpx 0.29.0
 
 *LICENSE.md*
 
@@ -891,7 +891,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### markdown 3.11.3
+### markdown 3.11.4
 
 *LICENSE.md*
 
@@ -6785,7 +6785,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### typer 0.29.2
+### typer 0.29.3
 
 *LICENSE*
 
