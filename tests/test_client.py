@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for HttpObslClient auth wiring + error translation (OBSL >= 2.16)."""
 # The version gate is a floor (MINIMUM_OBSL_*) plus a newer-than-tested warning
 # (TESTED_OBSL_*); see client.py.

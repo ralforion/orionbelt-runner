@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Render a PDF inside the built Docker image, through the runner's own code path.
 
 Run by the CI `image` job against the image it just built, not by pytest — hence

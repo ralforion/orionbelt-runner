@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """CLI entry point — ``orionbelt-runner run path/to/spec.yaml``."""
 
 from __future__ import annotations

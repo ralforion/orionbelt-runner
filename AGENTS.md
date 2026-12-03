@@ -19,6 +19,7 @@ uv run ruff check src/ tests/                           # lint
 uv run ruff format src/ tests/                          # format
 uv run mypy src/                                        # type check
 ./scripts/check-action-pins.sh                          # after editing a workflow
+uvx --from 'reuse[charset-normalizer]==6.2.0' reuse lint  # every file states its licence
 ```
 
 ## Architecture
@@ -203,6 +204,57 @@ judge whether an Action is safe, only that the hash matches its own label; it
 does not stop a downgrade to a real but ancient release; and `actions/checkout`
 runs before the check and is therefore unverified, which is an irreducible
 bootstrap dependency rather than an oversight.
+
+## Licensing metadata (REUSE, image label)
+
+Every file states its copyright and licence, checked by `reuse lint` in CI's
+`check` job. Code files (`.py`, `.sh`, the Dockerfile) carry the header that
+`reuse annotate` writes, three lines and no year, because the years live in
+LICENSE:
+
+```bash
+uvx --from 'reuse[charset-normalizer]==6.2.0' reuse annotate \
+  --copyright "RALFORION d.o.o." --license BUSL-1.1 --exclude-year <file>
+```
+
+Everything else (docs, config, the lockfile, `schema/`, `examples/`) is covered
+by `REUSE.toml`. Code files are left out of it on purpose, so a new one without
+a header fails CI instead of being silently covered.
+
+A few places need care:
+
+- **The Dockerfile header goes below `# syntax=docker/dockerfile:1`.** BuildKit
+  stops reading parser directives at the first comment, and `reuse annotate`
+  puts the header on top, which would silently disable the directive.
+- **A literal SPDX tag in code is read as the file's licence.** A string or
+  test fixture that contains one must sit between `REUSE-IgnoreStart` and
+  `REUSE-IgnoreEnd` comments. Without them, `reuse annotate --skip-existing`
+  also skips the file as already annotated.
+- **`THIRD_PARTY_NOTICES.md` is an `override` table** because it reproduces
+  dependency licence texts, some with their own SPDX tags, which would otherwise
+  win. `scripts/license-overrides/webencodings.txt` is mapped to BSD-3-Clause the
+  same way and never gets a header, since the notice copies it verbatim.
+- **`LICENSES/BUSL-1.1.txt` is a copy of the filled-in LICENSE**, not SPDX's
+  text, which has no Parameters block. CI `cmp`s the two, so change them
+  together.
+- **The notices script's header belongs to each repo.** `sync_notices_script.py`
+  keeps every sibling's own header when it replaces the shared half, because
+  the siblings are not all BUSL: orionbelt-semantic-layer-mcp is Apache-2.0.
+
+reuse is pinned in `ci.yml` (version plus `--exclude-newer`), the same way as
+the SBOM tool, rather than run through `fsfe/reuse-action`. That action builds
+`FROM fsfe/reuse:6`, a tag that moves and that pinning the action's SHA does not
+fix, and its owner is not in `ALLOWED_OWNERS`. Dependabot does not bump it.
+
+The image's `org.opencontainers.image.licenses` label is set by hand in two
+places. In `docker-publish.yml` it overrides metadata-action, which would
+otherwise copy GitHub's licence detection; GitHub does not recognise BUSL-1.1,
+so released images up to 0.10.4 say `NOASSERTION`. In the Dockerfile's runtime
+stage it covers builds outside that workflow; a `LABEL` in the build stage would
+not reach the final image. CI's `image` job checks that label against
+pyproject's `license`, and checks the installed dist-info against
+`license-files`, since hatchling drops a license file it cannot find without an
+error.
 
 ## Third-party licenses
 

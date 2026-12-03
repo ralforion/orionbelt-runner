@@ -1,4 +1,9 @@
 #!/usr/bin/env python
+
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Push this repo's third_party_notices.py into the sibling repos that vendor it.
 
 The generator is vendored rather than packaged, so that the notice and the code
@@ -6,6 +11,12 @@ that produced it are reviewable in one diff. The cost of that choice is drift, a
 this is what pays it: the file is split on its two `PER-REPO CONFIGURATION`
 banners, each sibling keeps its own middle section, and the shared half is
 replaced wholesale from here.
+
+The SPDX licence header at the top is per-repo too, although it sits in the
+shared half. Each copy is licensed like the repository it lives in, and the
+siblings are not all under one licence: orionbelt-semantic-layer-mcp is
+Apache-2.0. Carried over with the rest, this repo's BUSL-1.1 header would
+relicense that copy on the next sync.
 
     uv run --no-sync python scripts/sync_notices_script.py --check   # CI / pre-flight
     uv run --no-sync python scripts/sync_notices_script.py           # write
@@ -36,6 +47,11 @@ OPEN_BANNER = "# PER-REPO CONFIGURATION\n"
 CLOSE_BANNER = "# END PER-REPO CONFIGURATION"
 RULE = "# " + "═" * 79 + "\n"
 
+# Fenced so that reuse reads this as a string, not as the file's own licence tag.
+# REUSE-IgnoreStart
+SPDX_TAG = "SPDX-License-Identifier:"
+# REUSE-IgnoreEnd
+
 
 def split(text: str, where: str) -> tuple[str, str, str]:
     """(shared preamble, per-repo config, shared logic).
@@ -58,6 +74,40 @@ def split(text: str, where: str) -> tuple[str, str, str]:
     return text[:head_end], text[head_end:tail_start], text[tail_start:]
 
 
+def split_header(head: str) -> tuple[str, str, str]:
+    """(shebang, licence header, rest) of a copy's shared preamble.
+
+    The header is the run of comment and blank lines between the shebang and the
+    first line of code, and only counts as one when it carries an SPDX licence
+    tag. A copy without one yields an empty header, so a sibling that has not
+    been annotated yet compares equal to an annotated original and stays
+    unannotated when written.
+    """
+    shebang = head[: head.index("\n") + 1] if head.startswith("#!") else ""
+    rest = head[len(shebang) :]
+    end = 0
+    for line in rest.splitlines(keepends=True):
+        if line.strip() and not line.startswith("#"):
+            break
+        end += len(line)
+    if SPDX_TAG not in rest[:end]:
+        return shebang, "", rest
+    return shebang, rest[:end], rest[end:]
+
+
+def resync(source: str, current: str, where: str) -> str:
+    """`current` with the shared half taken from `source`.
+
+    What stays is what belongs to the sibling: its per-repo configuration and its
+    licence header.
+    """
+    canonical_head, _, canonical_tail = split(source, "this repo's copy")
+    shebang, _, body = split_header(canonical_head)
+    head, config, _ = split(current, where)
+    _, header, _ = split_header(head)
+    return shebang + header + body + config + canonical_tail
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -66,7 +116,6 @@ def main() -> int:
     args = parser.parse_args()
 
     source = (ROOT / "scripts/third_party_notices.py").read_text(encoding="utf-8")
-    canonical_head, _, canonical_tail = split(source, "this repo's copy")
 
     drifted, missing, synced = [], [], []
     for name in SIBLINGS:
@@ -75,13 +124,13 @@ def main() -> int:
             missing.append(name)
             continue
         current = target.read_text(encoding="utf-8")
-        head, config, tail = split(current, str(target))
-        if head == canonical_head and tail == canonical_tail:
+        updated = resync(source, current, str(target))
+        if updated == current:
             synced.append(name)
             continue
         drifted.append(name)
         if not args.check:
-            target.write_text(canonical_head + config + canonical_tail, encoding="utf-8")
+            target.write_text(updated, encoding="utf-8")
 
     for name in synced:
         print(f"  up to date  {name}")

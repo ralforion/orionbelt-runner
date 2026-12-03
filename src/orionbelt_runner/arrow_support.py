@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """pyarrow availability guard, shared by the client, exporters, and sinks.
 
 pyarrow is an optional dependency (``uv sync --extra arrow``): it powers the

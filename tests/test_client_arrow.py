@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for the Arrow result transport (`?format=arrow`) and warning parsing."""
 
 from __future__ import annotations
