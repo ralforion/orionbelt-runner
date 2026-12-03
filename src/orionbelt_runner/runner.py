@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Core runner: spec in, ExecuteResult-per-query + rendered report out."""
 
 from __future__ import annotations

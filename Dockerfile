@@ -1,4 +1,11 @@
 # syntax=docker/dockerfile:1
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+#
+# The licence header sits below the syntax line on purpose: BuildKit reads parser
+# directives only before the first comment, so above it the directive would be
+# silently ignored. `reuse annotate` puts it on top; move it back by hand.
 
 # ── Build stage ───────────────────────────────────────────────────────────────
 # Resolve dependencies and install the package into a self-contained venv with
@@ -38,6 +45,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # LICENSE comes along because pyproject's `license-files` resolves at build time:
 # without it here, the wheel built inside this image would carry no license file
 # and the installed dist-info would be the only one in site-packages missing one.
+# hatchling skips a missing license file without a word, so CI's image job checks
+# the installed dist-info against `license-files`.
 # Copied after the dependency sync above so editing it can't bust that cache.
 COPY LICENSE ./
 COPY src/ ./src/
@@ -46,6 +55,13 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # ── Runtime stage ─────────────────────────────────────────────────────────────
 FROM python:3.15-slim AS runtime
+
+# Here rather than in the build stage, whose labels never reach the final image.
+# docker-publish.yml sets the same value through metadata-action, which matters
+# more: left alone, metadata-action copies GitHub's licence detection, and GitHub
+# does not recognise BUSL-1.1, so released images said NOASSERTION. This one
+# covers every build that does not go through that workflow.
+LABEL org.opencontainers.image.licenses="BUSL-1.1"
 
 # WeasyPrint draws through Pango, which is a system library rather than a wheel —
 # the reason the pdf extra used to stay out of this image. Cairo and GDK-Pixbuf

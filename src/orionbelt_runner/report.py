@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Markdown + HTML rendering for ExecuteResult sections.
 
 The markdown renderer is the source of truth: ``render_html`` converts the

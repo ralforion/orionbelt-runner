@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Runner-level tests for `exports:` targets and export-only (`no_report`) runs."""
 
 from __future__ import annotations

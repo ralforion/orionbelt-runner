@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Run log: a per-run YAML sidecar capturing executed SQL + OBSL explanations.
 
 Coexists with the markdown report. Always emitted (success or failure) — the

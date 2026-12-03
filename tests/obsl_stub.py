@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """A stub OBSL server that answers with real 2.25-shaped payloads.
 
 Every bug shipped in 0.8.0 was *contract drift*: the runner's models described

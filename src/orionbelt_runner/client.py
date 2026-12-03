@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """OBSL client interface and HTTP implementation.
 
 The runner talks to OBSL through a small ``ObslClient`` protocol. Today there

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Per-query export rendering — TSV, Parquet, and Arrow IPC.
 
 Pure functions: each ``render_*`` returns the file body; the runner is the

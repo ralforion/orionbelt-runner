@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for the Runner using a fake ObslClient (Protocol-based testing)."""
 
 from __future__ import annotations

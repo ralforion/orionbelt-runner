@@ -64,9 +64,14 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
+          # licenses is set by hand because metadata-action otherwise copies
+          # GitHub's licence detection, which does not recognise BUSL-1.1 and
+          # reports NOASSERTION. These labels are passed to the build as --label,
+          # so they also override the Dockerfile's LABEL of the same key.
           labels: |
             org.opencontainers.image.title=OrionBelt Runner
             org.opencontainers.image.description=Run OrionBelt Semantic Layer query batches and emit reports.
+            org.opencontainers.image.licenses=BUSL-1.1
 
       - name: Build and push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0

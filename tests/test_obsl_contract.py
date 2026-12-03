@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Contract tests: the runner against 2.25-shaped OBSL responses.
 
 These cover the failure mode that hand-written fixtures can't — the runner's

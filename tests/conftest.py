@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Shared fixtures — chiefly the OBSL stub (see :mod:`tests.obsl_stub`)."""
 
 from __future__ import annotations

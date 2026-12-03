@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Where exported bytes land — a local folder or an S3 prefix.
 
 The runner renders export bodies as bytes (:mod:`exports`) and hands them to

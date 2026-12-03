@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: RALFORION d.o.o.
+#
+# SPDX-License-Identifier: BUSL-1.1
+
 """Tests for the Parquet / Arrow exporters and the folder / S3 sink layer."""
 
 from __future__ import annotations
