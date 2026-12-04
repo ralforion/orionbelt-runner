@@ -473,7 +473,7 @@ spec.yaml ──▶ load_spec ──▶ Runner ──▶ ObslClient ──▶ OB
 
 Copyright 2026 [RALFORION d.o.o.](https://ralforion.com)
 
-Licensed under the [Business Source License 1.1](LICENSE). The Licensed Work will convert to Apache License 2.0 on 2030-03-16.
+Licensed under the [Business Source License 1.1](LICENSE). You may use it for free, including in production and inside your company. Providing it to others as part of a commercial product or service, including running it behind the scenes, requires a commercial license from RALFORION. Deliverables you make with it, and services that help a client run it themselves, stay free. The Licensed Work will convert to Apache License 2.0 on 2030-03-16.
 
 By contributing to this project, you agree to the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
