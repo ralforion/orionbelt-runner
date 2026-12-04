@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/ralforion/orionbelt-semantic-layer/main/docs/assets/ORIONBELT_Logo.png" alt="OrionBelt logo — a stylized belt of three stars" width="400">
 </p>
 
-<h1 align="center">OrionBelt® Runner</h1>
+<h1 align="center">OrionBelt Runner</h1>
 
 <p align="center"><strong>Run <a href="https://github.com/ralforion/orionbelt-semantic-layer">OrionBelt Semantic Layer</a> query batches and emit reports.</strong></p>
 
@@ -527,5 +527,5 @@ uv run --no-sync python scripts/third_party_notices.py --check  # what CI runs
 
 <p align="center">
   Copyright © 2026 RALFORION d.o.o.<br>
-  OrionBelt® is a registered trademark of RALFORION d.o.o.
+  OrionBelt® is a trademark registered in the European Union (EUTM 019338987), owned by Ralf Becher and RALFORION d.o.o.
 </p>
