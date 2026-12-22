@@ -87,7 +87,7 @@ uv run --no-sync python scripts/third_party_notices.py
 | structlog | 26.1.0 | MIT OR Apache-2.0 | yes |
 | tinycss2 | 1.5.1 | BSD License | yes |
 | tinyhtml5 | 2.1.0 | MIT License | yes |
-| typer | 0.29.3 | MIT | yes |
+| typer | 0.29.5 | MIT | yes |
 | typing-extensions | 4.16.0 | PSF-2.0 | yes |
 | typing-inspection | 0.4.4 | MIT | yes |
 | weasyprint | 70.0 | BSD License | yes |
@@ -6785,7 +6785,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### typer 0.29.3
+### typer 0.29.5
 
 *LICENSE*
 
